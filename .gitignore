@@ -37,3 +37,11 @@ tmp/
 .impeccable/review/
 .impeccable/config.local.json
 
+
+# Local AI tooling (kept out of the public repo)
+.agents/
+.codex/
+.impeccable/
+.github/skills/
+.github/agents/
+.github/hooks/
