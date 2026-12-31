@@ -26,7 +26,7 @@
 .os-desktop .window-content .work-achievements li { max-width: 72ch; }
 .os-desktop .mac-welcome-main > .mac-welcome-result { max-width: 60ch; margin-top: -8px; color: #20232a; font-weight: 600; }
 .os-desktop .app-window:not(.music-mini-window) .window-content a.case-live-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 18px; padding: 0 16px; border-radius: 7px; background: #0069d9; color: #fff !important; font-size: 14px; font-weight: 600; text-decoration: none; }
-.os-desktop .app-window:not(.music-mini-window) .window-content .case-demo-note { margin-top: 10px; font-size: 13px; }
+.os-desktop .app-window:not(.music-mini-window) .window-content .case-demo-note { margin-top: 10px; font-size: 15px; }
 .os-desktop .window-content .case-live-link:hover { background: #0059ba; }
 .os-desktop .window-content .case-live-link svg { width: 15px; color: inherit; }
 .os-desktop .file-explorer .portfolio-item > footer a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #0063cc; font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -84,3 +84,8 @@
 :is(.case-hero-media, .lab-preview).project-media-system:not(.is-flow) img { height: auto; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 14px 34px rgb(31 48 84 / 22%); }
 .os-desktop .app-window .lab-library nav button.is-active > span { color: #45536a; }
 .os-desktop .app-window .resume-snapshot strong { white-space: normal; }
+.os-desktop .portfolio-items-grid .portfolio-item { display: flex; flex-direction: column; }
+.os-desktop .portfolio-items-grid .portfolio-item footer { margin-top: auto; }
+.os-desktop .app-window:not(.music-mini-window) .window-content .portfolio-demo-note { margin: 0; padding: 0 18px 12px; color: #566070; font-size: 15px; line-height: 1.45; }
+.os-desktop .app-window .window-content .mac-welcome-demo-note { margin-top: 6px; color: #566070; font-size: 15px; line-height: 1.45; }
+.os-desktop .portfolio-items-list .portfolio-demo-note { order: 1; grid-column: 1 / -1; padding-top: 10px; }

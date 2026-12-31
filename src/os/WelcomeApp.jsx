@@ -26,7 +26,8 @@ export default function WelcomeApp() {
           <button type="button" className="mac-primary" onClick={() => explore('projects')}>Explore projects <ArrowRight size={16} /></button>
           <button type="button" onClick={() => explore('resume')}><FileText size={16} /> My resume</button>
         </div>
-        <p className="mac-welcome-live">Try a demo: {liveProjects.map((project) => <a key={project.id} href={project.links.live} target="_blank" rel="noreferrer">{project.shortTitle}</a>)}</p>
+        <p className="mac-welcome-live">Try a demo: {liveProjects.map((project) => <a key={project.id} href={project.links.live} target="_blank" rel="noreferrer">{project.shortTitle}{project.demoShortNote && ' (partial)'}</a>)}</p>
+        {liveProjects.filter((project) => project.demoShortNote).map((project) => <p key={project.id} className="mac-welcome-demo-note">{project.shortTitle}: {project.demoShortNote}</p>)}
         <CinematicShowcase compact />
         <button type="button" className="mac-search-hint" onClick={openSpotlight}><Search size={14} /> Find anything <kbd>Ctrl / ⌘ K</kbd></button>
       </section>

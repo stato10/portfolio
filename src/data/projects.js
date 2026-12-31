@@ -93,8 +93,9 @@ export const projects = [
     stack: ['Python', 'FastAPI', 'TypeScript', 'React', 'LiveKit', 'GPT-4o'],
     capabilities: ['Realtime voice and vision', 'Interview, presentation and pressure modes', 'Device checks before joining', 'Optional camera context', 'Structured feedback reports'],
     links: { live: 'https://interview-avatar-demo.vercel.app', github: 'https://github.com/stato10/interviewAvatar', demo: '' },
-    demoLabel: 'Scripted demo',
-    demoNote: 'The public demo follows a fixed script and ends with sample feedback. The full version runs on live AI.',
+    demoLabel: 'Partial demo',
+    demoNote: 'This demo works only partially. The full version needs live connections to AI services (OpenAI and LiveKit), so the public demo follows a fixed script and ends with sample feedback.',
+    demoShortNote: 'The full version needs AI connections, so this demo follows a script.',
     media: createProjectMedia({
       thumbnail: publicAsset('images/projects/interview-home.webp'),
       screenshots: [
