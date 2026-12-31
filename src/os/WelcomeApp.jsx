@@ -1,8 +1,11 @@
 import { ArrowRight, FileText, Search } from 'lucide-react'
 import { profile } from '../data/experience'
+import { projects } from '../data/projects'
 import { useOSStore } from '../store/useOSStore'
 import portrait from '../assets/stato-portrait.webp'
 import CinematicShowcase from './CinematicShowcase'
+
+const liveProjects = projects.filter((project) => project.links.live)
 
 export default function WelcomeApp() {
   const { openApp, closeWindow, openSpotlight } = useOSStore()
@@ -18,10 +21,12 @@ export default function WelcomeApp() {
       <section className="mac-welcome-main">
         <h1>Make yourself<br />at home.</h1>
         <p>A desktop full of things I’ve built.<br />Open a folder, explore a project, or get to know the person behind the work.</p>
+        <p className="mac-welcome-result">{profile.headlineResult}</p>
         <div className="mac-welcome-actions">
           <button type="button" className="mac-primary" onClick={() => explore('projects')}>Explore projects <ArrowRight size={16} /></button>
           <button type="button" onClick={() => explore('resume')}><FileText size={16} /> My resume</button>
         </div>
+        <p className="mac-welcome-live">Try a demo: {liveProjects.map((project) => <a key={project.id} href={project.links.live} target="_blank" rel="noreferrer">{project.shortTitle}</a>)}</p>
         <CinematicShowcase compact />
         <button type="button" className="mac-search-hint" onClick={openSpotlight}><Search size={14} /> Find anything <kbd>Ctrl / ⌘ K</kbd></button>
       </section>

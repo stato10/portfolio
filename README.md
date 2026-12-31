@@ -20,14 +20,14 @@ Visitors land on a colorful, macOS-inspired desktop. Every part of the portfolio
 - **Spotlight search.** Ctrl/⌘ + K finds any project, app or page.
 - **Terminal app.** A small command parser for exploring the portfolio from the keyboard.
 - **Project windows.** Each project opens with an overview, its architecture and media. A cinematic launch transition hands off from the video poster into the project window.
-- **Music app** with a draggable mini-player, a boot screen, and an onboarding guide for first-time visitors.
-- **Contact form** through EmailJS, and a downloadable resume (PDF and DOCX).
-- **Motion** with GSAP, Framer Motion and Lenis smooth scrolling, with reduced-motion support.
+- **Music app** with a draggable mini-player, a boot screen, and a Welcome window for first-time visitors.
+- **Direct contact links** and a downloadable resume (PDF and DOCX).
+- **Motion** with GSAP and Framer Motion, with reduced-motion support.
 - **Verification scripts** in `scripts/` check window sizing, window continuity and the music player in a real browser.
 
 ## Stack
 
-React 18 · Vite · Tailwind CSS · GSAP · Framer Motion · three.js · EmailJS · GitHub Actions → GitHub Pages
+React 18 · Vite · Tailwind CSS · GSAP · Framer Motion · GitHub Actions → GitHub Pages
 
 ## Run locally
 
@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the production site to `dist/`. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`.
+`npm run build` writes the production site to `dist/`, with one HTML page per route so direct links work on GitHub Pages. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## Project structure
 
@@ -48,5 +48,3 @@ src/motion/    boot, window and project-launch animations
 src/store/     global OS state
 scripts/       browser verification scripts
 ```
-
-The contact form needs EmailJS keys. See [EMAILJS_SETUP.md](EMAILJS_SETUP.md).

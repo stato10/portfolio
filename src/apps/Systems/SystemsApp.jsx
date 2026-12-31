@@ -7,7 +7,7 @@ import { useOSStore } from '../../store/useOSStore'
 
 const tabs = ['Overview', 'Capabilities', 'Production']
 const systemsGroups = skillGroups.filter((group) => ['backend', 'systems', 'automation'].includes(group.id))
-const productionProject = projectById.get('attendance-system')
+const productionProject = projectById.get('merkaz-crm')
 
 const architecture = [
   { label: 'Interfaces', detail: 'React · Next.js', icon: Boxes },
@@ -46,7 +46,7 @@ export default function SystemsApp() {
             </section>
 
             <section className="systems-proof">
-              <div><span>PRODUCTION PROOF</span><h3>{productionProject.title}</h3><p>{productionProject.description}</p><button type="button" onClick={() => launchProject(productionProject.id)}>Open production case <ArrowUpRight /></button></div>
+              <div><span>LIVE SYSTEM</span><h3>{productionProject.title}</h3><p>{productionProject.description}</p><button type="button" onClick={() => launchProject(productionProject.id)}>Open case study <ArrowUpRight /></button></div>
               <aside>{productionProject.capabilities.slice(0, 4).map((item) => <span key={item}><CircleCheck />{item}</span>)}</aside>
             </section>
           </>
@@ -61,7 +61,7 @@ export default function SystemsApp() {
 
         {tab === 'Production' && (
           <section className="systems-production-view">
-            <div><span>DELIVERED SYSTEM</span><h3>{productionProject.title}</h3><p>{productionProject.problem}</p><p>{productionProject.solution}</p><button type="button" onClick={() => launchProject(productionProject.id)}>Inspect architecture <ArrowUpRight /></button></div>
+            <div><span>LIVE SYSTEM</span><h3>{productionProject.title}</h3><p>{productionProject.problem}</p><p>{productionProject.solution}</p><button type="button" onClick={() => launchProject(productionProject.id)}>Inspect architecture <ArrowUpRight /></button></div>
             <aside><strong>Verified stack</strong>{productionProject.stack.map((item) => <span key={item}>{item}</span>)}<strong>My role</strong>{productionProject.role.map((item) => <span key={item}>{item}</span>)}</aside>
           </section>
         )}

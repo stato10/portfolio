@@ -49,6 +49,7 @@ export const profile = {
   resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
   resumeDocxUrl: `${import.meta.env.BASE_URL}Avraham-Stato-CV.docx`,
   statement: 'I build production software across full-stack engineering, intelligent automation and applied AI.',
+  headlineResult: 'I automated the setup of 2,700 government exam workstations in under 10 days.',
   experienceNote: 'I combine a completed Software Engineering diploma with hands-on experience in full-stack development, AI integration and production automation for government-scale environments.',
 }
 
@@ -58,6 +59,11 @@ export const workExperience = [
     role: 'Software Engineer & Automation Developer',
     period: '2018–Present',
     summary: 'Developing internal software, automation pipelines and production tooling alongside nationwide computerized examination infrastructure.',
+    achievements: [
+      'Automated the full setup of 2,700 exam workstations in under 10 days, across three government ministries.',
+      'Deployed and maintained the computerized exam infrastructure for nationwide OECD assessments (PISA, TIMSS, PIRLS, TALIS).',
+      'Built internal automation tools in Python, PowerShell and SQL that run in production across government exam sites.',
+    ],
   },
   {
     company: 'Ivory Computers',

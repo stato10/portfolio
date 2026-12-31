@@ -3,13 +3,10 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, usePa
 import BootScreen from './os/BootScreen'
 import Desktop from './os/Desktop'
 import { appByRoute } from './data/apps'
-import { profile } from './data/experience'
 import { projectBySlug } from './data/projects'
+import { getRouteMeta } from './data/routeMeta'
 import { OSProvider, useOSStore } from './store/useOSStore'
 
-const defaultTitle = 'STATO OS — Software Engineer / AI Systems Builder'
-const defaultDescription = 'STATO OS — the interactive portfolio of Avraham Stato, software engineer and AI systems builder.'
-const defaultShareImage = 'https://res.cloudinary.com/dpz2lh8hu/image/upload/v1753432895/a77c4ee3-ec88-421d-ad2b-1cacfc6e612b_eowqiu.png'
 const routerBase = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/'
 
 function setMeta(selector, attribute, value) {
@@ -17,7 +14,7 @@ function setMeta(selector, attribute, value) {
   if (element) element.setAttribute(attribute, value)
 }
 
-function syncDocumentMetadata({ title, description, url, image = defaultShareImage }) {
+function syncDocumentMetadata({ title, description, url, image }) {
   document.title = title
   setMeta('meta[name="description"]', 'content', description)
   setMeta('meta[property="og:title"]', 'content', title)
@@ -46,15 +43,7 @@ function OSExperience() {
   useEffect(() => {
     const project = slug ? projectBySlug.get(slug) : null
     const app = appSlug ? appByRoute.get(appSlug) : null
-    const title = project ? `${project.title} — STATO OS` : app ? `${app.title} — STATO OS` : defaultTitle
-    const description = project?.description || app?.description || defaultDescription
-    const route = project ? `/projects/${project.slug}` : app?.route || ''
-    syncDocumentMetadata({
-      title,
-      description,
-      url: `${profile.contact.portfolio}${route}`,
-      image: project?.media?.thumbnail || defaultShareImage,
-    })
+    syncDocumentMetadata(getRouteMeta({ project, app }))
     if (!booted) return
     if (project) openProject(project.id)
     if (app) openApp(app.id, { syncRoute: false })
@@ -73,7 +62,9 @@ function OSExperience() {
 
 function RoutedOSProvider({ children }) {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const location = useLocation()
+  // Static hosting may add a trailing slash; the store compares exact routes.
+  const pathname = location.pathname.replace(/\/+$/, '') || '/'
   return <OSProvider navigate={navigate} pathname={pathname}>{children}</OSProvider>
 }
 

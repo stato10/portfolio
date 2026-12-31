@@ -8,8 +8,8 @@ export default function ResumeApp() {
       <header className="resume-toolbar">
         <div><FileText /><span><strong>Avraham-Stato-Resume</strong><small>Verified professional profile · Updated 2026</small></span></div>
         <nav aria-label="Resume actions">
-          <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Open PDF <ExternalLink /></a>
-          <a className="is-primary" href={profile.resumeDocxUrl} download>Download <Download /></a>
+          <a className="is-primary" href={profile.resumeUrl} aria-label="Open resume as PDF" target="_blank" rel="noreferrer">PDF <ExternalLink /></a>
+          <a href={profile.resumeDocxUrl} aria-label="Download resume as Word document" download>Word <Download /></a>
         </nav>
       </header>
 
@@ -42,7 +42,7 @@ export default function ResumeApp() {
             {workExperience.map((item) => (
               <div key={`${item.company}-${item.period}`}>
                 <time>{item.period}</time>
-                <span><h3>{item.role}</h3><strong>{item.company}</strong><p>{item.summary}</p></span>
+                <span><h3>{item.role}</h3><strong>{item.company}</strong><p>{item.summary}</p>{item.achievements && <ul className="work-achievements">{item.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>}</span>
               </div>
             ))}
           </div>

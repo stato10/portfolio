@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, BatteryMedium, Grid2X2, Home, Search, Wifi, X } from 'lucide-react'
 import { apps, appById } from '../data/apps'
+import { profile } from '../data/experience'
 import { useOSStore } from '../store/useOSStore'
 import AppIcon from './AppIcon'
 
@@ -54,7 +55,7 @@ export default function MobileShell() {
         {mobileView === 'home' && (
           <section className="mobile-launcher" aria-label="STATO OS home">
             <button className="mobile-search" type="button" onClick={openSpotlight}><Search /> Search apps, projects, skills…</button>
-            <div className="mobile-identity"><h1>Avraham’s<br /><em>desktop.</em></h1>
+            <div className="mobile-identity"><h1>{profile.name}</h1><p>{profile.role}</p>
               <div className="desktop-entry-actions"><button type="button" onClick={() => openApp('projects')}>Explore my work</button><button type="button" onClick={() => openApp('resume')}>View resume</button></div>
             </div>
             <div className="mobile-app-grid">

@@ -21,6 +21,7 @@ function Overview() {
       <span className="app-kicker">PROFILE / 001</span>
       <h2>Engineering with<br /><em>intent.</em></h2>
       <p className="about-lead">{profile.experienceNote}</p>
+      <p className="about-lead">{profile.headlineResult}</p>
       <div className="about-overview-grid">
         <article>
           <GraduationCap aria-hidden="true" />
@@ -53,6 +54,7 @@ function Experience() {
               <h3>{item.role}</h3>
               <strong>{item.company}</strong>
               <span>{item.summary}</span>
+              {item.achievements && <ul className="work-achievements">{item.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>}
             </div>
           </article>
         ))}

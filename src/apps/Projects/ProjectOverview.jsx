@@ -13,6 +13,8 @@ export default function ProjectOverview({ project }) {
           <div className="case-hero-cues" aria-label="Project highlights">
             {project.stack.slice(0, 3).map((item) => <span key={item}>{item}</span>)}
           </div>
+          {project.links.live && <a className="case-live-link" href={project.links.live} target="_blank" rel="noreferrer">{project.demoLabel || 'Live demo'} <ArrowUpRight /></a>}
+          {project.demoNote && <p className="case-demo-note">{project.demoNote}</p>}
           {project.links.github && <a className="case-hero-link" href={project.links.github} target="_blank" rel="noreferrer">View source <ArrowUpRight /></a>}
         </div>
         <div className="case-hero-visual" data-handoff-target="project-hero" data-project-id={project.id}>

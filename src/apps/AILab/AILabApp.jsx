@@ -49,6 +49,7 @@ export default function AILabApp() {
             <p>{project.description}</p>
             <div className="lab-hero-actions">
               <button type="button" onClick={() => launchProject(project.id)}>Open case study <ArrowUpRight /></button>
+              {project.links.live && <a href={project.links.live} target="_blank" rel="noreferrer">{project.demoLabel || 'Live demo'}</a>}
               {project.links.github && <a href={project.links.github} target="_blank" rel="noreferrer">Source record</a>}
             </div>
             <dl className="lab-case-meta">

@@ -236,7 +236,9 @@ export default function FileExplorerApp({ appId }) {
                     </span>
                   </button>
                   <footer>
-                    <span><CircleDot />{item.status}</span>
+                    {item.project?.links.live
+                      ? <a href={item.project.links.live} target="_blank" rel="noreferrer" aria-label={`Open the demo of ${item.name}`}>{item.project.demoLabel || 'Live demo'} <ArrowUpRight /></a>
+                      : <span><CircleDot />{item.status}</span>}
                     {canOpen ? <button type="button" onClick={() => openItem(item)}>Open <ArrowUpRight /></button> : <span>Capability record</span>}
                   </footer>
                 </article>

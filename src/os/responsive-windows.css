@@ -22,6 +22,17 @@
 .os-desktop .app-window:not(.music-mini-window) .music-help button { min-height: 44px; flex-shrink: 0; }
 .os-desktop .app-window:not(.music-mini-window) .music-library-label { font-size: 12px; }
 .os-desktop .window-content :is(.lab-hero-actions, .about-actions, .case-links) { flex-wrap: wrap; }
+.os-desktop .window-content .work-achievements { grid-column: 1 / -1; display: grid; gap: 6px; margin: 12px 0 0; padding-left: 18px; list-style: disc; color: #414c5d; }
+.os-desktop .window-content .work-achievements li { max-width: 72ch; }
+.os-desktop .mac-welcome-main > .mac-welcome-result { max-width: 60ch; margin-top: -8px; color: #20232a; font-weight: 600; }
+.os-desktop .app-window:not(.music-mini-window) .window-content a.case-live-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 18px; padding: 0 16px; border-radius: 7px; background: #0069d9; color: #fff !important; font-size: 14px; font-weight: 600; text-decoration: none; }
+.os-desktop .app-window:not(.music-mini-window) .window-content .case-demo-note { margin-top: 10px; font-size: 13px; }
+.os-desktop .window-content .case-live-link:hover { background: #0059ba; }
+.os-desktop .window-content .case-live-link svg { width: 15px; color: inherit; }
+.os-desktop .file-explorer .portfolio-item > footer a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #0063cc; font-size: 13px; font-weight: 600; text-decoration: none; }
+.os-desktop .file-explorer .portfolio-item > footer a svg { width: 14px; }
+.os-desktop .mac-welcome-main > .mac-welcome-live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 16px 0 0; }
+.os-desktop .mac-welcome-live a { color: #0063cc; font-weight: 600; text-underline-offset: 3px; }
 @container app (max-width: 980px) {
   .os-desktop :is(.lab-hero, .case-hero) { grid-template-columns: minmax(0, 1fr); }
   .os-desktop .lab-hero-evidence { min-height: 240px; }
@@ -43,6 +54,10 @@
 }
 @media (max-width: 760px) {
   .os-desktop .app-window:not(.music-mini-window) .window-content { --reading-size: 16px; --control-size: 16px; }
+  .os-desktop .mobile-identity > p { margin: 6px 0 0; color: #fff; font-size: 16px; line-height: 1.45; text-shadow: 0 1px 4px rgb(15 59 129 / 45%); }
+  .os-desktop .resume-toolbar a:first-child { display: flex; }
+  .os-desktop .case-navigation nav { scrollbar-width: none; }
+  .os-desktop .app-window:not(.music-mini-window) .window-content .case-navigation nav button { flex: 1 0 auto; padding: 0 9px; font-size: 14px; white-space: nowrap; }
   .os-desktop .mac-welcome { display: block; height: auto; }
   .os-desktop .resume-document { width: 100%; margin: 0; }
   .os-desktop .app-window:not(.music-mini-window) .music-workspace { padding: 24px 18px; }
