@@ -5,9 +5,17 @@ import { projects } from './projects.js'
 export const siteUrl = 'https://stato10.github.io/portfolio'
 
 const defaults = {
-  title: 'STATO OS — Software Engineer / AI Systems Builder',
-  description: 'STATO OS — the interactive portfolio of Avraham Stato, software engineer and AI systems builder.',
-  image: 'https://res.cloudinary.com/dpz2lh8hu/image/upload/v1753432895/a77c4ee3-ec88-421d-ad2b-1cacfc6e612b_eowqiu.png',
+  title: 'Avraham Stato | Junior Full Stack Developer',
+  description: 'Portfolio of Avraham Stato, Junior Full Stack Developer: React, Next.js, Node.js, Python and PostgreSQL projects, with live demos and source code.',
+  image: `${siteUrl}/images/share/default.jpg`,
+}
+
+// Link previews need absolute URLs, and 1200x630 JPG is the size every network accepts.
+const shareImages = Object.fromEntries(['merkaz-crm', 'livekit-coach', 'kryo'].map((slug) => [slug, `${siteUrl}/images/share/${slug}.jpg`]))
+
+function shareImage(project) {
+  const thumbnail = project?.media?.thumbnail
+  return shareImages[project?.slug] || (/^https:/.test(thumbnail || '') ? thumbnail : defaults.image)
 }
 
 export function getRouteMeta({ project = null, app = null } = {}) {
@@ -15,9 +23,9 @@ export function getRouteMeta({ project = null, app = null } = {}) {
   const route = project ? `/projects/${project.slug}` : app?.route || '/'
   return {
     route,
-    title: item ? `${item.title} — STATO OS` : defaults.title,
+    title: item ? `${item.title} | Avraham Stato` : defaults.title,
     description: item?.description || defaults.description,
-    image: project?.media?.thumbnail || defaults.image,
+    image: shareImage(project),
     url: `${siteUrl}${route}`,
   }
 }

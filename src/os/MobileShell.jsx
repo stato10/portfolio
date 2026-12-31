@@ -51,11 +51,11 @@ export default function MobileShell() {
     <div className="mobile-shell">
       <header className="mobile-statusbar"><time>{time}</time><strong>{activeWindow && mobileView === 'app' ? activeWindow.title : mobileView === 'drawer' ? 'All apps' : mobileView === 'recents' ? 'Recents' : 'STATO OS'}</strong><span><Wifi /><BatteryMedium /></span></header>
 
-      <main className={`mobile-stage is-${mobileView}`}>
+      <div className={`mobile-stage is-${mobileView}`}>
         {mobileView === 'home' && (
           <section className="mobile-launcher" aria-label="STATO OS home">
             <button className="mobile-search" type="button" onClick={openSpotlight}><Search /> Search apps, projects, skills…</button>
-            <div className="mobile-identity"><h1>{profile.name}</h1><p>{profile.role}</p>
+            <div className="mobile-identity"><h1>{profile.name}</h1><p>{profile.title}<br />{profile.focus}</p>
               <div className="desktop-entry-actions"><button type="button" onClick={() => openApp('projects')}>Explore my work</button><button type="button" onClick={() => openApp('resume')}>View resume</button></div>
             </div>
             <div className="mobile-app-grid">
@@ -65,7 +65,7 @@ export default function MobileShell() {
                 </button>
               ))}
             </div>
-            <div className="mobile-direct-actions"><a href="mailto:statto3@gmail.com">Email</a><a href="tel:0548872039">Call</a></div>
+            <div className="mobile-direct-actions"><a href={`mailto:${profile.contact.email}`}>Email</a><a href={profile.contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div>
           </section>
         )}
 
@@ -101,7 +101,7 @@ export default function MobileShell() {
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       <nav className="mobile-navigation" aria-label="System navigation">
         <button type="button" onClick={mobileView === 'home' ? () => window.history.back() : showMobileHome} aria-label="Back"><ArrowLeft /></button>

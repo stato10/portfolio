@@ -43,7 +43,7 @@ async function main() {
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base)
-  await page.getByRole('heading', { name: 'Avraham Stato' }).waitFor()
+  await page.getByRole('heading', { name: 'Avraham Stato', exact: true }).waitFor()
   await capture('mobile')
   await page.getByRole('button', { name: 'Explore my work', exact: true }).click()
   await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor()

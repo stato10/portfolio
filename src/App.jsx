@@ -33,12 +33,25 @@ function syncDocumentMetadata({ title, description, url, image }) {
   canonical.href = url
 }
 
+const BOOT_KEY = 'stato-os-booted'
+
+function hasBooted() {
+  try { return sessionStorage.getItem(BOOT_KEY) === '1' } catch { return false }
+}
+
 function OSExperience() {
-  const [booted, setBooted] = useState(false)
   const { slug, appSlug } = useParams()
+  // The intro plays once per visit, and never delays a link to a specific page.
+  const [booted, setBooted] = useState(() => Boolean(slug || appSlug) || hasBooted())
   const { openApp, openProject } = useOSStore()
   const routedProjectRef = useRef(null)
   const finishBoot = useCallback(() => setBooted(true), [])
+  const pageTitle = (slug && projectBySlug.get(slug)?.title) || (appSlug && appByRoute.get(appSlug)?.title)
+
+  useEffect(() => {
+    if (!booted) return
+    try { sessionStorage.setItem(BOOT_KEY, '1') } catch { /* storage can be blocked */ }
+  }, [booted])
 
   useEffect(() => {
     const project = slug ? projectBySlug.get(slug) : null
@@ -54,6 +67,7 @@ function OSExperience() {
 
   return (
     <>
+      {pageTitle && <header className="sr-only" aria-label="Page"><h1>{`Avraham Stato, ${pageTitle}`}</h1></header>}
       <Desktop ready={booted} />
       {!booted && <BootScreen onComplete={finishBoot} />}
     </>

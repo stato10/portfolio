@@ -68,3 +68,19 @@
   .os-desktop .window-controls button { width: 32px; height: 32px; }
   .os-desktop .window-controls button svg { opacity: 1; }
 }
+
+/* Shown where a project has no public screenshot: its real parts, in order. */
+.os-desktop .project-media-system.is-flow, .mobile-shell .project-media-system.is-flow { display: grid; place-items: center; padding: 24px; background: linear-gradient(145deg, #f2f5fb, #dfe8f7); }
+.project-flow-preview { display: grid; gap: 8px; width: 100%; max-width: 420px; text-align: left; }
+.project-flow-step { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 14px; border: 1px solid #cfdaeb; border-radius: 9px; background: #fff; color: #1d2838; font-size: 13px; line-height: 1.35; }
+.project-flow-step b { font-weight: 600; color: #1d2838; }
+.project-flow-step > span { color: #566070; font-size: 12px; text-align: right; }
+.project-flow-preview.is-compact { gap: 6px; padding: 14px 18px; }
+.project-flow-preview.is-compact .project-flow-step { justify-content: center; padding: 5px 10px; font-size: 11px; }
+
+/* Show whole product screens, framed, instead of a dimmed crop. */
+.project-media-system::after { display: none; }
+:is(.case-hero-media, .lab-preview).project-media-system:not(.is-flow) { display: grid; place-items: center; padding: 22px; background: linear-gradient(145deg, #eef2fa, #d9e4f6); }
+:is(.case-hero-media, .lab-preview).project-media-system:not(.is-flow) img { height: auto; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 14px 34px rgb(31 48 84 / 22%); }
+.os-desktop .app-window .lab-library nav button.is-active > span { color: #45536a; }
+.os-desktop .app-window .resume-snapshot strong { white-space: normal; }

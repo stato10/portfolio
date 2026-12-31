@@ -1,81 +1,76 @@
+// Keep in step with public/resume.pdf.
 export const experiencePath = [
   {
     id: 'enterprise-systems',
     label: 'Enterprise IT & Systems',
-    summary: 'Operational foundations across infrastructure, networks, Windows environments and real-world support.',
+    summary: 'Deploying and supporting production exam systems, and solving workstation, network and platform issues.',
   },
   {
     id: 'automation',
     label: 'Automation',
-    summary: 'Turning repeated operational work into reliable Python, PowerShell and workflow-driven systems.',
+    summary: 'Turning repeated operational work into reliable Python, PowerShell and Bash scripts.',
   },
   {
     id: 'software-engineering',
     label: 'Software Engineering',
-    summary: 'Building full-stack products with intentional architecture, maintainable services and focused interfaces.',
+    summary: 'Building full-stack web projects with React, Next.js, Node.js, Python and PostgreSQL.',
   },
   {
     id: 'intelligent-products',
     label: 'AI / Intelligent Products',
-    summary: 'Applying realtime models and LLM integrations where they improve decisions, workflows or human capability.',
+    summary: 'Adding AI agents and realtime voice to products, with people reviewing what matters.',
   },
 ]
 
 export const profile = {
   name: 'Avraham Stato',
-  title: 'Junior Software Engineer | Full Stack | AI & Systems Automation',
-  role: 'Junior Software Engineer / Full Stack & AI Automation',
-  location: null,
+  title: 'Junior Full Stack Developer',
+  focus: 'React · Node.js · Python',
+  location: 'Petah Tikva, Israel',
   contact: {
     email: 'statto3@gmail.com',
-    phone: '054-887-2039',
-    linkedin: 'https://www.linkedin.com/in/avrahamstato/',
+    linkedin: 'https://www.linkedin.com/in/avrahamstato',
     linkedinLabel: 'linkedin.com/in/avrahamstato',
     github: 'https://github.com/stato10',
     githubLabel: 'github.com/stato10',
     portfolio: 'https://stato10.github.io/portfolio',
   },
   education: {
-    credential: 'Software Engineering Diploma',
+    credential: 'Practical Software Engineer Diploma',
+    specialization: 'Full Stack Specialization',
     institution: 'ORT Singalovski College',
-    period: '2022–2025',
-    grade: '90',
-    academicAverage: '88.54',
-    capstone: 'Play_CV',
-    capstoneGrade: '100',
-    awarded: '27 April 2025',
-    focus: ['Algorithms', 'Data Structures', 'Full-Stack Development', 'Java', 'JavaScript', 'Python'],
+    period: '2025',
+    capstone: 'Play-CV',
+    capstoneGrade: '100/100',
   },
   resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
-  resumeDocxUrl: `${import.meta.env.BASE_URL}Avraham-Stato-CV.docx`,
-  statement: 'I build production software across full-stack engineering, intelligent automation and applied AI.',
-  headlineResult: 'I automated the setup of 2,700 government exam workstations in under 10 days.',
-  experienceNote: 'I combine a completed Software Engineering diploma with hands-on experience in full-stack development, AI integration and production automation for government-scale environments.',
+  resumeFileName: 'Avraham-Stato-Resume.pdf',
+  headline: 'I build full-stack web apps with React, Next.js, Node.js, Python and PostgreSQL.',
+  summary: 'I build full-stack web projects with React, Next.js, Node.js, Python and PostgreSQL. I also bring production troubleshooting and automation experience from computerized government examination systems.',
 }
 
 export const workExperience = [
   {
     company: 'One Taldor',
-    role: 'Software Engineer & Automation Developer',
+    role: 'IT Infrastructure & Automation',
     period: '2018–Present',
-    summary: 'Developing internal software, automation pipelines and production tooling alongside nationwide computerized examination infrastructure.',
+    summary: 'Automation and production support for computerized examination environments.',
     achievements: [
-      'Automated the full setup of 2,700 exam workstations in under 10 days, across three government ministries.',
-      'Deployed and maintained the computerized exam infrastructure for nationwide OECD assessments (PISA, TIMSS, PIRLS, TALIS).',
-      'Built internal automation tools in Python, PowerShell and SQL that run in production across government exam sites.',
+      'Automate workstation configuration and troubleshooting with Python, PowerShell, Bash and SQL.',
+      'Automated a 40-workstation migration with PowerShell, including software installation and configuration.',
+      'Deploy and support production examination systems for government programs, and diagnose workstation, network and platform issues during exam delivery.',
     ],
   },
   {
     company: 'Ivory Computers',
     role: 'Store Manager',
     period: '2017–2018',
-    summary: 'Led store operations, custom PC builds and technical consulting.',
+    summary: 'Managed store operations and advised customers on custom PC builds and hardware troubleshooting.',
   },
 ]
 
 export const resumeHighlights = [
-  'Software Engineer & Automation Developer · One Taldor · 2018–Present',
-  'Store Manager · Ivory Computers · 2017–2018',
-  'Software Engineering Diploma · ORT Singalovski College · 2022–2025',
-  'Academic average 88.54 · Play_CV capstone 100',
+  ...workExperience.map((item) => `${item.role} · ${item.company} · ${item.period}`),
+  `${profile.education.credential} · ${profile.education.institution} · ${profile.education.period}`,
+  `${profile.education.capstone} capstone · ${profile.education.capstoneGrade}`,
 ]

@@ -21,7 +21,7 @@ Visitors land on a colorful, macOS-inspired desktop. Every part of the portfolio
 - **Terminal app.** A small command parser for exploring the portfolio from the keyboard.
 - **Project windows.** Each project opens with an overview, its architecture and media. A cinematic launch transition hands off from the video poster into the project window.
 - **Music app** with a draggable mini-player, a boot screen, and a Welcome window for first-time visitors.
-- **Direct contact links** and a downloadable resume (PDF and DOCX).
+- **Direct contact links** and a downloadable resume (PDF).
 - **Motion** with GSAP and Framer Motion, with reduced-motion support.
 - **Verification scripts** in `scripts/` check window sizing, window continuity and the music player in a real browser.
 
