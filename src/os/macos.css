@@ -101,7 +101,7 @@ body { background: #7aadef; }
 .os-desktop .portfolio-view-toggle { background: #e8e9ee; border-color: #d6d8df; }
 .os-desktop .portfolio-view-toggle button.is-active { background: white; box-shadow: 0 1px 3px rgb(0 0 0 / 13%); }
 .os-desktop .portfolio-filters button { background: #f5f6f8; border-color: #dce0e7; color: #4a5261; }
-.os-desktop .portfolio-filters button[aria-pressed='true'] { background: #087aee; color: #fff; border-color: transparent; }
+.os-desktop .portfolio-filters button[aria-pressed='true'] { background: #0a6cd6; color: #fff; border-color: transparent; }
 .os-desktop .portfolio-item { background: white; border: 1px solid #e0e3e9; }
 .os-desktop .portfolio-item:hover { border-color: #9abfe9; box-shadow: 0 5px 16px rgb(31 69 121 / 9%); }
 .os-desktop .portfolio-item-media { background: #e9eff7; }
@@ -112,7 +112,7 @@ body { background: #7aadef; }
 .os-desktop .portfolio-item > footer { background: #f8f9fb; border-color: #e4e7ed; }
 .os-desktop .portfolio-item > footer > span { color: #536071; }
 .os-desktop .portfolio-browser-status { background: #f3f4f7; color: #5b6370; border-color: #dce0e6; }
-.os-desktop .file-empty button { color: #fff; background: #087aee; border: 0; }
+.os-desktop .file-empty button { color: #fff; background: #0a6cd6; border: 0; }
 .os-desktop .portfolio-filters { scrollbar-width: thin; scrollbar-color: #b6bdc9 transparent; }
 /* Reading surfaces share the same paper, sidebar, and selection vocabulary. */
 .os-desktop :is(.about-app,.ai-lab-app,.systems-app,.contact-app,.resume-app,.project-case-app) { background: #fff; color: #343c49; }
@@ -120,7 +120,7 @@ body { background: #7aadef; }
 .os-desktop :is(.about-rail,.lab-library,.case-navigation) { background: #eff1f5; border-color: #dce0e6; }
 .os-desktop :is(.about-tabs,.lab-library,.case-navigation) button { background: transparent; border-color: transparent; }
 .os-desktop :is(.about-tabs,.lab-library,.case-navigation) button:is(.is-active,.is-selected) { background: #d8e7fb; border-color: transparent; box-shadow: none; }
-.os-desktop :is(.about-tabs,.lab-library,.case-navigation) :is(span,small,footer) { color: #616b7b; }
+.os-desktop :is(.about-tabs,.lab-library,.case-navigation) :is(span,small,footer) { color: #566070; }
 .os-desktop :is(.about-section,.about-overview-grid article,.about-practice-grid article,.about-facts,.about-timeline article,.resume-snapshot article,.resume-section,.contact-channel-panel,.contact-fit,.contact-hero,.contact-hero aside,.contact-methods a,.contact-app > footer,.systems-header,.systems-tabs,.systems-intro,.systems-map,.systems-proof,.systems-capability-view article,.systems-production-view aside,.lab-panel,.lab-evidence-strip,.lab-case-meta,.lab-library header,.case-capabilities,.project-stack-tab section,.architecture-node,.case-project-switcher) { background: #f7f8fb; border-color: #dce0e7; box-shadow: none; color: #414c5d; }
 .os-desktop :is(.lab-hero,.lab-detail-grid,.case-section,.project-media-tab,.project-stack-tab,.project-architecture) { background: #fff; }
 .os-desktop :is(.about-portrait,.lab-hero-evidence) img { filter: none; }
@@ -163,13 +163,13 @@ body { background: #7aadef; }
 .mac-welcome-main > p { margin: 17px 0 22px; font-size: 14px; line-height: 1.65; }
 .mac-welcome-actions { display: flex; gap: 8px; }
 .mac-welcome-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 13px; border: 1px solid #d4d8e1; border-radius: 7px; background: white; font-size: 13px; cursor: pointer; min-height: 40px; }
-.os-desktop .app-window .mac-welcome-actions .mac-primary { background: #087aee; border-color: transparent; color: white; }
+.os-desktop .app-window .mac-welcome-actions .mac-primary { background: #0a6cd6; border-color: transparent; color: white; }
 .mac-welcome-actions button:hover { filter: brightness(.95); }
 .mac-welcome .cinematic-card { margin-top: 23px; width: 100%; background: #f4f6fa; border-color: #e0e5ed; box-shadow: none; min-height: 65px; }
 .mac-welcome .cinematic-copy > span { color: #52718f; }
 .mac-welcome .cinematic-copy strong { font-size: 13px; }
-.mac-welcome .cinematic-copy small { color: #68768a; }
-.mac-welcome .cinematic-card-copy em { color: #68768a; }
+.mac-welcome .cinematic-copy small { color: #5a677a; }
+.mac-welcome .cinematic-card-copy em { color: #5a677a; }
 .mac-search-hint { display: flex; align-items: center; gap: 7px; margin-top: 18px; padding: 0; border: 0; background: none; font-size: 12px; cursor: pointer; }
 .mac-search-hint kbd { margin-left: 5px; border: 1px solid #dce0e7; border-radius: 4px; padding: 2px 5px; background: #f4f5f8; font-size: 10px; }
 /* Search and task switching are translucent system panels, not dark dashboards. */

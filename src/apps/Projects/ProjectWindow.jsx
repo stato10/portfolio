@@ -41,21 +41,21 @@ export default function ProjectWindow({ windowItem }) {
         <footer><span>{project.status}</span><small>{project.year}</small></footer>
       </aside>
 
-      <main className="case-content" tabIndex="-1">
+      <div className="case-content" tabIndex="-1">
         {tab === 'overview' && <ProjectOverview project={project} />}
         {tab === 'architecture' && <ProjectArchitecture project={project} />}
         {tab === 'media' && (
-          <div className="project-media-tab"><header><span className="app-kicker">MEDIA SYSTEM</span><h2>Project views</h2><p>Media loads on demand. Future launch and hero video slots are already part of the project schema.</p></header><div>{project.media.screenshots.length ? project.media.screenshots.map((item) => <ProjectMedia key={item.src} item={item} title={project.title} />) : <ProjectMedia item={null} title={project.title} />}</div></div>
+          <div className="project-media-tab"><header><span className="app-kicker">Screens</span><h2>Project views</h2><p>{project.media.screenshots.length ? 'Screenshots from the project.' : 'No public screenshots, so here is how the parts connect.'}</p></header><div>{project.media.screenshots.length ? project.media.screenshots.map((item) => <ProjectMedia key={item.src} item={item} project={project} title={project.title} />) : <ProjectMedia item={null} project={project} title={project.title} />}</div></div>
         )}
         {tab === 'stack' && (
-          <div className="project-stack-tab"><header><span className="app-kicker">ENGINEERING RECORD</span><h2>Stack & role</h2></header><section><div><span>Technology</span>{project.stack.map((item) => <p key={item}>{item}</p>)}</div><div><span>My role</span>{project.role.map((item) => <p key={item}>{item}</p>)}</div></section></div>
+          <div className="project-stack-tab"><header><span className="app-kicker">Build</span><h2>Stack & role</h2></header><section><div><span>Technology</span>{project.stack.map((item) => <p key={item}>{item}</p>)}</div><div><span>My role</span>{project.role.map((item) => <p key={item}>{item}</p>)}</div></section></div>
         )}
         <nav className="case-project-switcher" aria-label="Browse case studies">
           <button type="button" onClick={() => openAdjacentProject(previousProject.id)}><ArrowLeft /><span><small>Previous case</small><strong>{previousProject.shortTitle}</strong></span></button>
           <p>{String(projectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
           <button type="button" onClick={() => openAdjacentProject(nextProject.id)}><span><small>Next case</small><strong>{nextProject.shortTitle}</strong></span><ArrowRight /></button>
         </nav>
-      </main>
+      </div>
     </div>
   )
 }

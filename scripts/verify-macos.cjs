@@ -35,7 +35,7 @@ async function main() {
   assert.equal(await page.locator('.portfolio-item').count(), 1)
   await page.getByRole('textbox', { name: 'Search Projects', exact: true }).fill('not-a-project')
   await page.getByRole('button', { name: 'Reset filters', exact: true }).click()
-  assert.equal(await page.locator('.portfolio-item').count(), 6)
+  assert.equal(await page.locator('.portfolio-item').count(), 7)
   for (const route of ['projects', 'ai-lab', 'systems', 'resume', 'about', 'contact', 'terminal', 'projects/solar-intelligence']) {
     await page.goto(base + route)
     await page.locator('.app-window').waitFor()
@@ -43,7 +43,7 @@ async function main() {
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base)
-  await page.getByRole('heading', { name: 'Avraham’s desktop.' }).waitFor()
+  await page.getByRole('heading', { name: 'Avraham Stato', exact: true }).waitFor()
   await capture('mobile')
   await page.getByRole('button', { name: 'Explore my work', exact: true }).click()
   await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor()

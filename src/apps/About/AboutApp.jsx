@@ -18,9 +18,9 @@ const practiceIcons = [BriefcaseBusiness, Workflow, Code2, Orbit]
 function Overview() {
   return (
     <div className="about-overview">
-      <span className="app-kicker">PROFILE / 001</span>
+      <span className="app-kicker">About me</span>
       <h2>Engineering with<br /><em>intent.</em></h2>
-      <p className="about-lead">{profile.experienceNote}</p>
+      <p className="about-lead">{profile.summary}</p>
       <div className="about-overview-grid">
         <article>
           <GraduationCap aria-hidden="true" />
@@ -42,7 +42,7 @@ function Overview() {
 function Experience() {
   return (
     <div className="about-section">
-      <span className="app-kicker">CAREER / VERIFIED</span>
+      <span className="app-kicker">Career</span>
       <h2>Experience</h2>
       <div className="about-timeline">
         {workExperience.map((item, index) => (
@@ -53,6 +53,7 @@ function Experience() {
               <h3>{item.role}</h3>
               <strong>{item.company}</strong>
               <span>{item.summary}</span>
+              {item.achievements && <ul className="work-achievements">{item.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>}
             </div>
           </article>
         ))}
@@ -64,7 +65,7 @@ function Experience() {
 function Practice() {
   return (
     <div className="about-section">
-      <span className="app-kicker">PRACTICE / FOUR LAYERS</span>
+      <span className="app-kicker">Practice</span>
       <h2>How I work</h2>
       <div className="about-practice-grid">
         {experiencePath.map((item, index) => {
@@ -85,16 +86,16 @@ function Practice() {
 function Facts() {
   const facts = [
     ['Name', profile.name],
-    ['Role', profile.role],
-    ['Education', `${profile.education.credential}, ${profile.education.institution}`],
-    ['Academic average', profile.education.academicAverage],
+    ['Role', profile.title],
+    ['Location', profile.location],
+    ['Education', `${profile.education.credential}, ${profile.education.specialization}, ${profile.education.institution}`],
     ['Capstone', `${profile.education.capstone} · ${profile.education.capstoneGrade}`],
     ['Current position', `${workExperience[0].role}, ${workExperience[0].company}`],
   ]
 
   return (
     <div className="about-section">
-      <span className="app-kicker">RECORD / CANONICAL</span>
+      <span className="app-kicker">At a glance</span>
       <h2>Profile facts</h2>
       <dl className="about-facts">
         {facts.map(([label, value]) => (
@@ -133,7 +134,7 @@ export default function AboutApp() {
         </a>
       </aside>
 
-      <main className="about-content">
+      <div className="about-content">
         <div className="about-content-actions">
           <a href={profile.contact.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a>
           <a href={profile.contact.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
@@ -149,7 +150,7 @@ export default function AboutApp() {
           <button onClick={() => openApp('projects')}>Explore projects <ArrowUpRight size={16} /></button>
           <button onClick={() => openApp('contact')}>Start a conversation</button>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

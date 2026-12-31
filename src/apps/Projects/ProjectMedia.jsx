@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { Image as ImageIcon, Play } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
+import ProjectFlowPreview from './ProjectFlowPreview'
 
-export default function ProjectMedia({ item, title, aspectRatio = '16 / 10', priority = false, className = '' }) {
+export default function ProjectMedia({ item, project, title, aspectRatio = '16 / 10', priority = false, className = '' }) {
   const [loaded, setLoaded] = useState(false)
   const [failedSrc, setFailedSrc] = useState(null)
   const reduceMotion = useReducedMotion()
   const mediaItem = typeof item === 'string' ? { type: 'image', src: item, alt: title } : item
 
   if (!mediaItem?.src || failedSrc === mediaItem.src) {
+    if (project) {
+      return <div className={`project-media-system is-flow ${className}`} style={{ aspectRatio }}><ProjectFlowPreview project={project} /></div>
+    }
     return (
       <div className={`project-media-system is-placeholder ${className}`} style={{ aspectRatio }} role="img" aria-label={`${title} media placeholder`}>
         <ImageIcon aria-hidden="true" />

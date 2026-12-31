@@ -30,7 +30,7 @@ export const commands = {
     '  contact            print contact channels',
     '  clear              clear the terminal',
   ] }),
-  whoami: () => ({ lines: [profile.name, profile.role, profile.statement] }),
+  whoami: () => ({ lines: [profile.name, profile.title, profile.headline] }),
   ls: ({ args }) => {
     if (!args.length) return { lines: ['projects/   profile.txt   skills.txt   experience.txt   contact.txt'] }
     if (args[0] === 'projects') return { lines: projects.map((project) => `${project.slug}/`) }
@@ -56,13 +56,12 @@ export const commands = {
     return { lines: [`open: ${target}: project or app not found`, 'Try “ls projects” to inspect available systems.'], tone: 'error' }
   },
   skills: () => ({ lines: skillGroups.flatMap((group) => [`${group.label.toUpperCase()}`, `  ${group.skills.join(' · ')}`]) }),
-  experience: () => ({ lines: [profile.experienceNote, '', ...resumeHighlights, '', ...experiencePath.map((item, index) => `${String(index + 1).padStart(2, '0')}  ${item.label} — ${item.summary}`)] }),
+  experience: () => ({ lines: [profile.summary, '', ...resumeHighlights, '', ...experiencePath.map((item, index) => `${String(index + 1).padStart(2, '0')}  ${item.label} — ${item.summary}`)] }),
   contact: ({ openApp }) => {
     openApp('contact')
     return {
       lines: [
         profile.contact.email ? `Email     ${profile.contact.email}` : 'Email     Available on request',
-        `Phone     ${profile.contact.phone}`,
         `LinkedIn  ${profile.contact.linkedinLabel}`,
         `GitHub    ${profile.contact.githubLabel}`,
         ...(profile.location ? [`Location  ${profile.location}`] : []),

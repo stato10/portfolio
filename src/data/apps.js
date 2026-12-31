@@ -64,7 +64,7 @@ export const apps = [
     minimumSize: { width: 640, height: 440 },
     keywords: ['infrastructure', 'automation', 'cloud'],
     route: '/systems',
-    description: 'Automation, infrastructure and production engineering capabilities inside STATO OS.',
+    description: 'The backend, delivery and automation skills behind Avraham Stato’s work.',
   },
   {
     id: 'resume',
@@ -77,7 +77,7 @@ export const apps = [
     minimumSize: { width: 620, height: 430 },
     keywords: ['experience', 'career', 'cv'],
     route: '/resume',
-    description: 'The verified professional resume of Avraham Stato, software engineer and automation developer.',
+    description: 'The resume of Avraham Stato, Junior Full Stack Developer.',
   },
   {
     id: 'about',
@@ -90,7 +90,7 @@ export const apps = [
     minimumSize: { width: 680, height: 480 },
     keywords: ['profile', 'avraham', 'experience'],
     route: '/about',
-    description: 'About Avraham Stato — software engineer focused on full-stack systems, applied AI and automation.',
+    description: 'About Avraham Stato, a Junior Full Stack Developer with production automation experience.',
   },
   {
     id: 'contact',
@@ -103,7 +103,7 @@ export const apps = [
     minimumSize: { width: 580, height: 430 },
     keywords: ['email', 'hire', 'collaborate'],
     route: '/contact',
-    description: 'Contact Avraham Stato for software engineering, automation and applied AI opportunities.',
+    description: 'Contact Avraham Stato about full stack developer roles and projects.',
   },
   {
     id: 'github',

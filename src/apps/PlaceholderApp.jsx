@@ -4,34 +4,32 @@ import { skillGroups } from '../data/skills'
 
 const content = {
   'ai-lab': {
-    code: 'LAB / APPLIED INTELLIGENCE',
+    code: 'AI Lab',
     title: 'AI Lab',
     summary: 'Experiments in agentic products, natural interfaces and systems that turn model capability into practical outcomes.',
     icon: Sparkles,
     items: ['Conversational systems', 'Realtime AI experiences', 'Evaluation & automation'],
   },
   systems: {
-    code: 'SYS / OPERATOR VIEW',
+    code: 'Systems',
     title: 'Systems',
     summary: 'A working set of infrastructure, platform and automation practices used to ship reliable products.',
     icon: Cpu,
     items: ['Cloud & containers', 'CI/CD pipelines', 'Observability & operations'],
   },
   resume: {
-    code: 'DOC / PROFESSIONAL RECORD',
+    code: 'Resume',
     title: 'Resume',
-    summary: profile.experienceNote,
+    summary: profile.summary,
     icon: FileText,
     items: resumeHighlights,
   },
   contact: {
-    code: 'COMMS / DIRECT CHANNEL',
+    code: 'Contact',
     title: 'Let’s build something useful.',
-    summary: profile.location
-      ? `Available for selected product engineering, AI systems and automation engagements from ${profile.location}.`
-      : 'Available for selected product engineering, AI systems and automation engagements.',
+    summary: `Open to full stack developer roles. Based in ${profile.location}.`,
     icon: Mail,
-    items: [profile.contact.email, profile.contact.phone, profile.contact.linkedinLabel, profile.contact.githubLabel, profile.location].filter(Boolean),
+    items: [profile.contact.email, profile.contact.linkedinLabel, profile.contact.githubLabel, profile.location].filter(Boolean),
   },
 }
 
@@ -49,11 +47,9 @@ export default function PlaceholderApp({ appId }) {
       <h2>{item.title}</h2>
       <p>{item.summary}</p>
       <ul>{displayItems.map((value, index) => <li key={value}><span>0{index + 1}</span>{value}</li>)}</ul>
-      {isContact && profile.contact.email && <a href={`mailto:${profile.contact.email}`}>Open email channel <ArrowUpRight size={16} /></a>}
+      {isContact && profile.contact.email && <a href={`mailto:${profile.contact.email}`}>Send an email <ArrowUpRight size={16} /></a>}
       {isContact && !profile.contact.email && <a href={profile.contact.github} target="_blank" rel="noreferrer">Open GitHub profile <ArrowUpRight size={16} /></a>}
       {isResume && <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Open resume PDF <ArrowUpRight size={16} /></a>}
-      {isResume && <a href={profile.resumeDocxUrl} download>Download resume DOCX <ArrowUpRight size={16} /></a>}
-      {!isContact && !isResume && <span className="phase-badge">Phase 1 · Foundation</span>}
     </div>
   )
 }

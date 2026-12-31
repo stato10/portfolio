@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { profile } from '../../data/experience'
 import { projects } from '../../data/projects'
+import ProjectFlowPreview from '../Projects/ProjectFlowPreview'
 import { skillGroups } from '../../data/skills'
 import { preloadProjectLaunchMedia } from '../../motion/projectLaunchMedia'
 import { useOSStore } from '../../store/useOSStore'
@@ -56,7 +57,7 @@ function getRootItems(appId) {
       id: group.id,
       name: group.label,
       type: 'folder',
-      typeLabel: 'Capability folder',
+      typeLabel: 'Skill group',
       modified: '2026',
       status: `${group.skills.length} items`,
       detail: group.skills.join(' · '),
@@ -64,10 +65,10 @@ function getRootItems(appId) {
         id: `${group.id}-${skill}`,
         name: `${skill}.skill`,
         type: 'skill',
-        typeLabel: 'System capability',
+        typeLabel: 'Skill',
         modified: '2026',
         status: 'Available',
-        detail: `${skill} is part of the ${group.label} engineering toolkit.`,
+        detail: `${skill} is one of the ${group.label} tools I use.`,
         index,
       })),
     }))
@@ -79,20 +80,9 @@ function getRootItems(appId) {
       type: 'pdf',
       typeLabel: 'PDF document',
       modified: '2026',
-      status: '400 KB',
-      detail: 'Browser-ready version of the current professional resume.',
+      status: '72 KB',
+      detail: 'One-page resume, ready to view or print.',
       url: profile.resumeUrl,
-    },
-    {
-      id: 'resume-docx',
-      name: 'Avraham Stato — Resume.docx',
-      type: 'document',
-      typeLabel: 'Word document',
-      modified: '2026',
-      status: '11 KB',
-      detail: 'Editable Microsoft Word version of the current professional resume.',
-      url: profile.resumeDocxUrl,
-      download: true,
     },
     {
       id: 'profile-summary',
@@ -101,7 +91,7 @@ function getRootItems(appId) {
       typeLabel: 'Text document',
       modified: '2026',
       status: '1 KB',
-      detail: profile.experienceNote,
+      detail: profile.summary,
     },
   ]
 }
@@ -110,7 +100,7 @@ function FileGlyph({ item }) {
   const [failedSrc, setFailedSrc] = useState(null)
   if (item.thumbnail && failedSrc !== item.thumbnail) return <img src={item.thumbnail} alt="" onError={() => setFailedSrc(item.thumbnail)} />
   if (item.type === 'folder') return <Folder aria-hidden="true" />
-  if (item.type === 'project') return <FolderKanban aria-hidden="true" />
+  if (item.type === 'project') return <ProjectFlowPreview project={item.project} compact />
   if (item.type === 'skill') return <FileCode2 aria-hidden="true" />
   return <FileText aria-hidden="true" />
 }
@@ -158,7 +148,7 @@ export default function FileExplorerApp({ appId }) {
       <header className="portfolio-browser-toolbar">
         <div className="portfolio-browser-title">
           <span><RootIcon aria-hidden="true" /></span>
-          <div><small>STATO / LIBRARY</small><strong>{currentFolder?.name || meta.label}</strong></div>
+          <div><small>Library</small><strong>{currentFolder?.name || meta.label}</strong></div>
         </div>
         <nav className="portfolio-breadcrumb" aria-label="Current collection">
           <button type="button" onClick={goToRoot}>Portfolio</button>
@@ -191,10 +181,10 @@ export default function FileExplorerApp({ appId }) {
             })}
           </nav>
           <button type="button" className="file-sidebar-profile" onClick={() => openApp('about')}><Home /><span><strong>Profile home</strong><small>About Avraham Stato</small></span></button>
-          <div className="portfolio-availability"><i /><span><strong>Available for selected work</strong><small>Software · AI · Automation</small></span></div>
+          <div className="portfolio-availability"><i /><span><strong>Open to full stack roles</strong><small>Software · AI · Automation</small></span></div>
         </aside>
 
-        <main className="file-surface">
+        <div className="file-surface">
           <header className="portfolio-library-heading">
             <div>
               <h2>{currentFolder?.name || meta.label}</h2>
@@ -236,19 +226,21 @@ export default function FileExplorerApp({ appId }) {
                     </span>
                   </button>
                   <footer>
-                    <span><CircleDot />{item.status}</span>
-                    {canOpen ? <button type="button" onClick={() => openItem(item)}>Open <ArrowUpRight /></button> : <span>Capability record</span>}
+                    {item.project?.links.live
+                      ? <a href={item.project.links.live} target="_blank" rel="noreferrer" aria-label={`Open the demo of ${item.name}`}>{item.project.demoLabel || 'Live demo'} <ArrowUpRight /></a>
+                      : <span><CircleDot />{item.status}</span>}
+                    {canOpen ? <button type="button" onClick={() => openItem(item)}>Open <ArrowUpRight /></button> : <span>Skill</span>}
                   </footer>
                 </article>
               )
             })}
             {visibleItems.length === 0 ? <div className="file-empty"><Search /><strong>No matching projects</strong><span>Try another technology or reset your filters.</span><button type="button" onClick={() => { setQuery(''); setCategory('All') }}>Reset filters</button></div> : null}
           </section>
-        </main>
+        </div>
       </div>
 
       <footer className="portfolio-browser-status">
-        <span role="status"><Layers3 />{visibleItems.length} records</span>
+        <span role="status"><Layers3 />{visibleItems.length} items</span>
         <span>{selectedItem ? `Selected: ${selectedItem.name}` : 'Open a project to explore its full case study'}</span>
       </footer>
     </div>
