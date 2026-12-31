@@ -175,8 +175,9 @@ export const projects = [
     role: ['Product architecture', 'Frontend engineering', 'Backend engineering', 'AI integration'],
     stack: ['Next.js', 'NestJS', 'FastAPI', 'PostgreSQL', 'Prisma ORM', 'Docker', 'OpenAI'],
     capabilities: ['Production forecasting', 'Deterministic analytics', 'JWT authentication', 'Provider abstractions', 'Weather and geolocation context', 'AI summaries'],
-    links: { github: 'https://github.com/stato10/Solar-Intelligence-Platform', live: '', demo: '' },
-    demoNote: 'Screenshots show a sample site running locally with test weather data.',
+    links: { github: 'https://github.com/stato10/Solar-Intelligence-Platform', live: 'https://solar-intelligence-demo.vercel.app/dashboard', demo: '' },
+    demoLabel: 'Partial demo',
+    demoNote: 'The demo shows one sample site with test data. The pages and calculators work, but AI, live weather and inverter readings are off. The full version needs connections to OpenAI, weather and address services, an inverter account and a database.',
     media: createProjectMedia({
       thumbnail: publicAsset('images/projects/solar-dashboard.webp'),
       screenshots: [
