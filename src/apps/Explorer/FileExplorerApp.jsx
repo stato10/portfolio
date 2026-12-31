@@ -225,6 +225,7 @@ export default function FileExplorerApp({ appId }) {
                       {item.project ? <span className="portfolio-item-stack">{item.project.stack.slice(0, 3).map((technology) => <small key={technology}>{technology}</small>)}</span> : null}
                     </span>
                   </button>
+                  {item.project?.demoShortNote && <p className="portfolio-demo-note">{item.project.demoShortNote}</p>}
                   <footer>
                     {item.project?.links.live
                       ? <a href={item.project.links.live} target="_blank" rel="noreferrer" aria-label={`Open the demo of ${item.name}`}>{item.project.demoLabel || 'Live demo'} <ArrowUpRight /></a>

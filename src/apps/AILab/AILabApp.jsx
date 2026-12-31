@@ -51,6 +51,7 @@ export default function AILabApp() {
               {project.links.live && <a href={project.links.live} target="_blank" rel="noreferrer">{project.demoLabel || 'Live demo'}</a>}
               {project.links.github && <a href={project.links.github} target="_blank" rel="noreferrer">Source code</a>}
             </div>
+            {project.demoNote && <p className="case-demo-note">{project.demoNote}</p>}
             <dl className="lab-case-meta">
               <div><dt>Discipline</dt><dd>{project.category}</dd></div>
               <div><dt>Period</dt><dd>{project.year}</dd></div>
