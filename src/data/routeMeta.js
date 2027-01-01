@@ -11,7 +11,7 @@ const defaults = {
 }
 
 // Link previews need absolute URLs, and 1200x630 JPG is the size every network accepts.
-const shareImages = Object.fromEntries(['merkaz-crm', 'livekit-coach', 'kryo'].map((slug) => [slug, `${siteUrl}/images/share/${slug}.jpg`]))
+const shareImages = Object.fromEntries(['merkaz-crm', 'livekit-coach'].map((slug) => [slug, `${siteUrl}/images/share/${slug}.jpg`]))
 
 function shareImage(project) {
   const thumbnail = project?.media?.thumbnail
