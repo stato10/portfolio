@@ -2,6 +2,7 @@ import { createContext, createElement, useCallback, useContext, useMemo, useRedu
 import { appById } from '../data/apps'
 import { projectById } from '../data/projects'
 import { resolveProjectLaunchMedia } from '../motion/projectLaunchMedia'
+import { mobileQuery } from '../os/mobileQuery'
 import { responsiveWindowBounds } from '../os/windowGeometry'
 
 const OSContext = createContext(null)
@@ -11,7 +12,7 @@ const viewportBounds = () => ({
   height: typeof window === 'undefined' ? 800 : window.innerHeight,
 })
 
-const startsInMobileHome = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
+const startsInMobileHome = () => typeof window !== 'undefined' && window.matchMedia(mobileQuery).matches
 
 function getInitialBounds(app, offset = 0) {
   return responsiveWindowBounds(app, viewportBounds(), null, offset)

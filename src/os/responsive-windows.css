@@ -52,7 +52,7 @@
   .os-desktop .mac-welcome-main { padding: 24px; }
   .os-desktop .mac-welcome-actions { flex-wrap: wrap; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 960px) and (max-height: 500px) {
   .os-desktop .app-window:not(.music-mini-window) .window-content { --reading-size: 16px; --control-size: 16px; }
   .os-desktop .mobile-identity > p { margin: 6px 0 0; color: #fff; font-size: 16px; line-height: 1.45; text-shadow: 0 1px 4px rgb(15 59 129 / 45%); }
   .os-desktop .resume-toolbar a:first-child { display: flex; }

@@ -66,6 +66,7 @@ export default function Desktop({ ready }) {
     <motion.main
       ref={desktopRef}
       className="os-desktop"
+      data-mobile-view={mobile ? mobileView : undefined}
       initial={false}
       animate={{ opacity: ready ? 1 : 0.65, scale: ready ? 1 : 1.012 }}
       transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.16, 1, 0.3, 1] }}
