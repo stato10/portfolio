@@ -7,6 +7,8 @@ import AppIcon from './AppIcon'
 
 const formatTime = () => new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date())
 const launcherApps = apps.filter((app) => app.id !== 'github')
+// Two full rows, so the contact links below stay on the first screen. Welcome is in the drawer.
+const homeApps = launcherApps.filter((app) => app.id !== 'welcome')
 
 export default function MobileShell() {
   const [time, setTime] = useState(formatTime)
@@ -59,7 +61,7 @@ export default function MobileShell() {
               <div className="desktop-entry-actions"><button type="button" onClick={() => openApp('projects')}>Explore my work</button><button type="button" onClick={() => openApp('resume')}>View resume</button></div>
             </div>
             <div className="mobile-app-grid">
-              {launcherApps.map((app) => (
+              {homeApps.map((app) => (
                 <button type="button" key={app.id} onClick={() => openApp(app.id)}>
                   <span style={{ '--app-accent': app.accent }}><AppIcon app={app} size={25} /></span><small>{app.shortLabel}</small>
                 </button>

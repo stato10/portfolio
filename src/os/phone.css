@@ -1,0 +1,165 @@
+/* Phone layout, loaded last. One title per screen, readable labels, 44px targets, safe areas. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+@media (max-width: 760px), (pointer: coarse) and (max-width: 960px) and (max-height: 500px) {
+  /* Shell: bars grow by the safe area instead of losing their content to it. */
+  .os-desktop .mobile-statusbar { height: calc(31px + var(--safe-top)); padding: var(--safe-top) calc(14px + var(--safe-right)) 0 calc(14px + var(--safe-left)); }
+  .os-desktop .mobile-navigation { height: calc(56px + var(--safe-bottom)); padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); }
+  .os-desktop .mobile-stage { inset: calc(31px + var(--safe-top)) var(--safe-right) calc(56px + var(--safe-bottom)) var(--safe-left); }
+  .os-desktop .mobile-stage .app-window { width: 100% !important; border: 0; border-radius: 0; }
+
+  /* An open app already names itself in its title bar. */
+  .os-desktop[data-mobile-view='app'] .mobile-statusbar { height: var(--safe-top); overflow: hidden; background: #f5f5f7; }
+  .os-desktop[data-mobile-view='app'] .mobile-statusbar > * { visibility: hidden; }
+  .os-desktop[data-mobile-view='app'] .mobile-stage { top: var(--safe-top); }
+  .os-desktop .mobile-stage .window-titlebar { height: 48px; padding-left: 20px; font-size: 15px; }
+  .os-desktop .mobile-stage .window-content { height: calc(100% - 48px); }
+  .os-desktop .mobile-stage .window-controls .window-close { width: 44px; height: 44px; background: transparent; }
+
+  .os-desktop .mobile-launcher { padding: 16px 20px 24px; }
+  .os-desktop .mobile-identity { padding: 26px 0 22px; }
+  .os-desktop .mobile-app-grid { gap: 20px 8px; }
+  .os-desktop .mobile-direct-actions { gap: 10px; margin-top: 26px; }
+  .os-desktop .mobile-direct-actions a { min-height: 44px; font-size: 14px; }
+  .os-desktop .mobile-search { min-height: 44px; font-size: 14px; }
+  .os-desktop .mobile-drawer > header button { width: 44px; height: 44px; border: 0; background: transparent; color: #3e4a5e; }
+  .os-desktop .mobile-drawer > header svg { width: 18px; }
+  .os-desktop :is(.mobile-drawer, .mobile-recents) > header span { color: #52627b; font-size: 12px; letter-spacing: 0; }
+  .os-desktop .mobile-recents article > button:last-child { width: 44px; height: 44px; color: #3e4a5e; }
+  /* iOS zooms the page when a focused field is under 16px. */
+  .os-desktop :is(input, textarea, select) { font-size: 16px !important; }
+
+  /* Shared type: tight display headings and tiny labels read as clutter at this size. */
+  .os-desktop .mobile-window-stage .app-window .window-content :is(h1, h2, h3) { line-height: 1.15; }
+  .os-desktop .mobile-window-stage .app-window:not(.music-mini-window) .window-content :is(small, time, dt, kbd, .app-kicker) { font-size: 13px; letter-spacing: 0; }
+
+  /* Projects */
+  .os-desktop .mobile-window-stage .file-explorer { grid-template-rows: auto minmax(0, 1fr); }
+  .os-desktop .mobile-window-stage :is(.portfolio-browser-title, .file-sidebar, .portfolio-browser-status) { display: none; }
+  /* Kept for screen readers; the title bar shows it. */
+  .os-desktop .mobile-window-stage .file-explorer .portfolio-library-heading { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .os-desktop .mobile-window-stage .file-explorer-body { grid-template-rows: minmax(0, 1fr); }
+  .os-desktop .mobile-window-stage .portfolio-browser-toolbar { display: flex; gap: 10px; min-height: 0; padding: 10px 20px; }
+  .os-desktop .mobile-window-stage .file-search { flex: 1; min-width: 0; min-height: 44px; }
+  .os-desktop .mobile-window-stage .portfolio-view-toggle { flex: none; }
+  .os-desktop .mobile-window-stage .portfolio-filters { padding: 16px 20px; scrollbar-width: none; }
+  .os-desktop .mobile-window-stage .portfolio-items { padding: 0 20px 28px; }
+  .os-desktop .mobile-window-stage .portfolio-item-description { display: block; overflow: visible; }
+  .os-desktop .mobile-window-stage .project-flow-preview.is-compact .project-flow-step { font-size: 12px; }
+
+  /* Case studies: the title bar and the heading already carry the name. */
+  .os-desktop .mobile-window-stage .case-navigation { display: block; padding: 0 12px; }
+  .os-desktop .mobile-window-stage .case-navigation > :not(nav) { display: none; }
+  .os-desktop .mobile-window-stage .case-navigation nav { padding: 0; }
+  .os-desktop .mobile-window-stage .app-window .window-content .case-navigation nav button { min-width: 0; min-height: 48px; border-radius: 0; }
+  .os-desktop .mobile-window-stage .case-hero-copy { padding: 28px 20px; }
+  .os-desktop .mobile-window-stage .case-hero h2 { font-size: 36px; }
+  .os-desktop .mobile-window-stage :is(.case-status span, .case-hero-cues span) { font-size: 12px; letter-spacing: 0; }
+  /* The caption covers the screenshot here, and the list below repeats it. */
+  .os-desktop .mobile-window-stage .case-hero-signal { display: none; }
+  .os-desktop .mobile-window-stage .case-hero-link { min-height: 44px; display: inline-flex; align-items: center; margin-top: 8px; font-size: 14px; letter-spacing: 0; }
+  .os-desktop .mobile-window-stage :is(.case-narrative section, .capability-panel, .project-architecture, .project-media-tab, .project-stack-tab) { padding: 28px 20px; }
+  .os-desktop .mobile-window-stage :is(.case-narrative section, .project-stack-tab section div) > span { font-size: 13px; letter-spacing: 0; }
+
+  /* About */
+  .os-desktop .mobile-window-stage .about-rail { padding: 0 12px; }
+  .os-desktop .mobile-window-stage .about-rail .about-portrait { display: none; }
+  .os-desktop .mobile-window-stage .about-tabs { width: 100%; padding: 0; scrollbar-width: none; }
+  .os-desktop .mobile-window-stage .app-window .window-content .about-tabs button { flex: 1 0 auto; min-height: 48px; padding: 0 8px; border-radius: 0; font-size: 14px; }
+  .os-desktop .mobile-window-stage .about-tabs button.active { background: #d8e7fb; }
+  .os-desktop .mobile-window-stage .about-content { padding: 8px 20px 28px; }
+  .os-desktop .mobile-window-stage .about-content-actions { position: static; display: flex; justify-content: flex-start; gap: 24px; margin: 0 0 16px; padding: 0; }
+  .os-desktop .mobile-window-stage .about-content-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+  .os-desktop .mobile-window-stage .about-overview-grid article > span { font-size: 12px; }
+  .os-desktop .mobile-window-stage .about-overview-grid article > strong { font-size: 15px; line-height: 1.4; white-space: normal; }
+
+  .os-desktop .mobile-window-stage .about-timeline article > div > span { font-size: 16px; line-height: 1.6; }
+  .os-desktop .mobile-window-stage .about-timeline strong { font-size: 14px; }
+  .os-desktop .mobile-window-stage .about-timeline-index { display: none; }
+  .os-desktop .mobile-window-stage .about-timeline article { grid-template-columns: minmax(0, 1fr); }
+
+  /* Systems */
+  .os-desktop .mobile-window-stage .systems-app { grid-template-rows: auto minmax(0, 1fr); }
+  .os-desktop .mobile-window-stage .systems-header { display: none; }
+  .os-desktop .mobile-window-stage .systems-tabs { padding: 0 12px; }
+  .os-desktop .mobile-window-stage .app-window .window-content .systems-tabs button { flex: 1 0 auto; height: 48px; padding: 0 8px; font-size: 14px; }
+  .os-desktop .mobile-window-stage .systems-content { padding: 0; }
+  .os-desktop .mobile-window-stage .systems-content > section { margin: 0; padding: 28px 20px; border-width: 0 0 1px; border-radius: 0; }
+  .os-desktop .mobile-window-stage :is(.systems-intro, .systems-proof) > * { padding: 0; border: 0; }
+  .os-desktop .mobile-window-stage .systems-intro dl { margin-top: 20px; }
+  .os-desktop .mobile-window-stage .systems-intro dl div { padding: 10px 0; }
+  .os-desktop .mobile-window-stage .systems-proof { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .os-desktop .mobile-window-stage .systems-content :is(span, strong, b, button, aside span) { font-size: 14px; letter-spacing: 0; }
+  .os-desktop .mobile-window-stage .systems-content button { min-height: 44px; }
+
+  /* Resume */
+  .os-desktop .mobile-window-stage .resume-toolbar { padding: 8px 20px; }
+  .os-desktop .mobile-window-stage .resume-toolbar > div { display: none; }
+  .os-desktop .mobile-window-stage .resume-toolbar nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .os-desktop .mobile-window-stage .resume-toolbar nav a { min-height: 44px; justify-content: center; }
+  .os-desktop .mobile-window-stage .resume-hero > span { display: none; }
+  .os-desktop .mobile-window-stage .resume-hero > div { gap: 0 20px; }
+  .os-desktop .mobile-window-stage .resume-hero a { min-height: 44px; font-size: 14px; }
+  .os-desktop .mobile-window-stage .resume-proof span { font-size: 13px; letter-spacing: 0; }
+
+  .os-desktop .mobile-window-stage .resume-timeline > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .os-desktop .mobile-window-stage .resume-section strong { font-size: 14px; }
+
+  /* Contact */
+  .os-desktop .mobile-window-stage .contact-app { padding: 0; }
+  .os-desktop .mobile-window-stage .contact-hero { padding: 28px 20px; }
+  .os-desktop .mobile-window-stage .contact-workspace { padding: 20px; }
+  .os-desktop .mobile-window-stage .contact-methods strong { white-space: normal; overflow-wrap: anywhere; }
+  .os-desktop .mobile-window-stage .contact-app :is(span, strong, a) { font-size: 14px; letter-spacing: 0; }
+  .os-desktop .mobile-window-stage .contact-app a { min-height: 44px; }
+
+  /* AI Lab */
+  .os-desktop .mobile-window-stage .lab-library nav button { min-height: 56px; grid-template-columns: minmax(0, 1fr); padding: 8px 16px; }
+  .os-desktop .mobile-window-stage .lab-library nav button > span { display: none; }
+  .os-desktop .mobile-window-stage .lab-hero-copy { padding: 28px 20px; }
+  .os-desktop .mobile-window-stage .lab-hero-actions a { min-height: 44px; font-size: 14px; }
+  .os-desktop .mobile-window-stage :is(.lab-hero-evidence figcaption, .lab-status) { font-size: 12px; }
+  .os-desktop .mobile-window-stage .lab-pipeline li strong { font-size: 14px; }
+  .os-desktop .mobile-window-stage .lab-pipeline li > i { font-size: 12px; }
+  .os-desktop .mobile-window-stage .case-project-switcher strong { font-size: 14px; white-space: normal; }
+  .os-desktop .mobile-window-stage .mac-welcome-profile a { min-height: 44px; display: inline-flex; align-items: center; }
+  .os-desktop .mobile-window-stage .about-timeline h3 { font-size: 18px; }
+
+  /* Welcome and Terminal */
+  .os-desktop .mobile-window-stage .mac-search-hint { min-height: 44px; }
+  .os-desktop .mobile-window-stage .mac-search-hint kbd { display: none; }
+  .os-desktop .mobile-window-stage .mac-welcome-live a { min-height: 44px; display: inline-flex; align-items: center; }
+  .os-desktop .mobile-window-stage .cinematic-card-copy > * { white-space: normal; }
+  .os-desktop .mobile-window-stage .cinematic-card-copy em { font-size: 12px; }
+  .os-desktop .mobile-window-stage .terminal-run { width: 44px; height: 44px; }
+}
+@media (max-width: 380px) {
+  .os-desktop .mobile-window-stage .app-window .window-content :is(.case-navigation nav, .about-tabs, .systems-tabs) button { padding: 0 4px; font-size: 13px; }
+  .os-desktop .mobile-window-stage :is(.case-navigation, .about-rail, .systems-tabs) { padding-inline: 6px; }
+}
+/* Landscape phone: identity and apps side by side. */
+@media (pointer: coarse) and (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .os-desktop .mobile-navigation { height: calc(44px + var(--safe-bottom)); }
+  .os-desktop .mobile-stage { bottom: calc(44px + var(--safe-bottom)); }
+  .os-desktop .mobile-launcher { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 12px 28px; padding-block: 10px; }
+  .os-desktop .mobile-app-grid { gap: 10px 8px; }
+  .os-desktop .mobile-app-grid > button { gap: 4px; }
+  .os-desktop .mobile-app-grid > button > span { width: 46px; height: 46px; }
+  /* Carry the app's colour into the strips beside the notch. */
+  .os-desktop[data-mobile-view='app'] .mobile-window-stage { box-shadow: -60px 0 #f5f5f7, 60px 0 #f5f5f7; }
+  .os-desktop .mobile-launcher .mobile-search { grid-column: 1 / -1; }
+  .os-desktop .mobile-identity { grid-row: 2 / 4; padding: 0; align-self: center; }
+  .os-desktop .mobile-direct-actions { margin-top: 0; }
+  .os-desktop .mobile-window-stage .portfolio-items-grid { grid-template-columns: 1fr 1fr; }
+}
+/* Tablets */
+@media (pointer: coarse) {
+  .os-desktop :is(input, textarea, select) { font-size: 16px !important; }
+}
+.os-desktop .portfolio-item-copy > strong,
+.os-desktop .file-explorer .file-sidebar nav button small { white-space: normal; }
+.os-desktop .systems-content > :is(.systems-capability-view, .systems-production-view) { background: #f7f9fc; border-color: #dce0e7; }

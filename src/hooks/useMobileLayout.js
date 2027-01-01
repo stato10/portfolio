@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-
-const query = '(max-width: 760px)'
+import { mobileQuery as query } from '../os/mobileQuery'
 
 export default function useMobileLayout() {
   const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
