@@ -1,7 +1,7 @@
-// Keep in step with public/resume.pdf. Motion and 3D tools are shown in the portfolio and KRYO.
+// Keep in step with public/resume.pdf. GSAP is not in the resume; this site uses it.
 export const skillGroups = [
   { id: 'languages', label: 'Languages', skills: ['JavaScript', 'TypeScript', 'Python', 'SQL'] },
-  { id: 'build', label: 'Frontend', skills: ['React', 'Next.js', 'HTML / CSS', 'Tailwind CSS', 'GSAP', 'three.js'] },
+  { id: 'build', label: 'Frontend', skills: ['React', 'Next.js', 'HTML / CSS', 'Tailwind CSS', 'GSAP'] },
   { id: 'backend', label: 'Backend & Data', skills: ['Node.js / Express', 'NestJS', 'FastAPI', 'REST APIs', 'PostgreSQL', 'Prisma', 'Drizzle ORM', 'MongoDB / Mongoose'] },
   { id: 'intelligence', label: 'AI & Realtime', skills: ['OpenAI API', 'Claude API', 'LiveKit'] },
   { id: 'systems', label: 'Delivery & Testing', skills: ['Git', 'Docker', 'GitHub Actions', 'Playwright'] },
