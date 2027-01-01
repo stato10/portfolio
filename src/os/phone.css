@@ -149,6 +149,8 @@
   .os-desktop .mobile-app-grid { gap: 10px 8px; }
   .os-desktop .mobile-app-grid > button { gap: 4px; }
   .os-desktop .mobile-app-grid > button > span { width: 46px; height: 46px; }
+  .os-desktop .mobile-stage .app-window.music-mini-window[data-app='music']:not([data-mini-positioned]) { left: auto !important; }
+  .os-desktop .mobile-stage .app-window.music-mini-window[data-app='music'] { width: min(400px, calc(100% - 24px)) !important; }
   /* Carry the app's colour into the strips beside the notch. */
   .os-desktop[data-mobile-view='app'] .mobile-window-stage { box-shadow: -60px 0 #f5f5f7, 60px 0 #f5f5f7; }
   .os-desktop .mobile-launcher .mobile-search { grid-column: 1 / -1; }

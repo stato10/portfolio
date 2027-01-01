@@ -4,6 +4,7 @@ export default function useMiniPlayerDrag(windowRef, enabled, mobile) {
   const position = useRef(null)
   const gesture = useRef(null)
   const place = useRef(null)
+  const locate = useRef(null)
 
   useEffect(() => {
     if (!enabled) return undefined
@@ -24,11 +25,15 @@ export default function useMiniPlayerDrag(windowRef, enabled, mobile) {
       node.dataset.miniPositioned = 'true'
     }
     place.current = move
-    const constrain = () => {
+    const measure = () => {
       const rect = node.getBoundingClientRect()
       const area = container.getBoundingClientRect()
-      const current = position.current || { x: rect.left - area.left, y: rect.top - area.top }
-      move(current.x, current.y)
+      position.current = { x: rect.left - area.left, y: rect.top - area.top }
+    }
+    locate.current = () => { if (!node.dataset.miniPositioned) measure() }
+    // Until the player is moved, CSS keeps it anchored to the bottom edge at any height.
+    const constrain = () => {
+      if (node.dataset.miniPositioned) move(position.current.x, position.current.y)
     }
     constrain()
     const observer = new ResizeObserver(constrain)
@@ -40,6 +45,7 @@ export default function useMiniPlayerDrag(windowRef, enabled, mobile) {
       window.removeEventListener('resize', constrain)
       gesture.current = null
       place.current = null
+      locate.current = null
     }
   }, [enabled, mobile, windowRef])
 
@@ -47,6 +53,7 @@ export default function useMiniPlayerDrag(windowRef, enabled, mobile) {
     onPointerDown(event) {
       const handle = event.target.closest('[data-mini-drag]')
       if (!enabled || !handle || event.button !== 0 || !event.isPrimary) return
+      locate.current?.()
       handle.setPointerCapture(event.pointerId)
       gesture.current = { id: event.pointerId, ...position.current, pointerX: event.clientX, pointerY: event.clientY }
       handle.dataset.dragging = 'true'
@@ -72,6 +79,7 @@ export default function useMiniPlayerDrag(windowRef, enabled, mobile) {
       if (!delta) return
       event.preventDefault()
       event.stopPropagation()
+      locate.current?.()
       place.current?.(position.current.x + delta[0], position.current.y + delta[1])
     },
   }
